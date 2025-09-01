@@ -15,7 +15,7 @@ artifact:
   directory: com/gdn/pyeongyang/pyeongyang-search
 hpa:
   enabled: false
-  minReplicas: 6
+  minReplicas: 5
   maxReplicas: 11
   targetCPUUtilizationPercentage: 60
 resources:
