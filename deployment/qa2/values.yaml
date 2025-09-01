@@ -1,0 +1,9 @@
+restart: 1
+image:
+  tag: 2.47.0-3
+ingress:
+  domainName: test.cld
+redis:
+  enabled: true
+env:
+  NEW_RELIC_APP_NAME: GCP_QA2_PYEONGYANG_SEARCH

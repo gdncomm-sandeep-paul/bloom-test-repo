@@ -1,0 +1,89 @@
+# this values file defines defaults for this testlication
+# they should be specific to this test, but testly to all environments
+
+testlication:
+  name: pyeongyang-search
+  namespace: csr
+  replicaCount: 1
+  healthCheck: /sys-info/health
+metadata:
+  labels:
+    tribe: discovery
+    squad: search
+artifact:
+  id: pyeongyang-search
+  directory: com/gdn/pyeongyang/pyeongyang-search
+hpa:
+  enabled: false
+  minReplicas: 6
+  maxReplicas: 11
+  targetCPUUtilizationPercentage: 60
+resources:
+  requests:
+    cpu: 2
+    memory: 6Gi
+  limits:
+    cpu: 4
+    memory: 6Gi
+image:
+  repository: test-image/pyeongyang-search
+global:
+  namespace: csr
+redis:
+  enabled: true
+  replicas: 1
+  exporter:
+    tag: v1.61.0
+  image:
+    tag: 7.2.4-alpine
+  labels:
+    tribe: discovery
+    squad: search
+  redis:
+    config:
+      min-slaves-to-write: 0
+    resources:
+      requests:
+        memory: 2Gi
+        cpu: 1
+      limits:
+        memory: 2Gi
+        cpu: 1
+  sentinel:
+    resources:
+      requests:
+        memory: 200Mi
+        cpu: 100m
+      limits:
+        memory: 200Mi
+        cpu: 100m
+  podDisruptionBudget:
+    maxUnavailable: 1
+  tolerations:
+  - key: role
+    operator: Equal
+    value: test-1291-gke1016
+    effect: NoSchedule
+  affinity: |
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: role
+            operator: In
+            values:
+              - test-1291-gke1016
+tolerations:
+- key: role
+  operator: Equal
+  value: test-1291-gke1016
+  effect: NoSchedule
+affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+      - matchExpressions:
+        - key: role
+          operator: In
+          values:
+          - test-1291-gke1016
